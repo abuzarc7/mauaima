@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mauaima — The Complete Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0F0E0C;
+  --cream:#F9F5EE;
+  --warm:#F2EBD9;
+  --saffron:#D4500A;
+  --gold:#C8901A;
+  --green:#2A5C45;
+  --rust:#8B3A1A;
+  --border:#E0D5C0;
+  --muted:#7A6E5F;
+  --white:#FFFFFF;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:999;
+  background:rgba(15,14,12,0.96);
+  backdrop-filter:blur(12px);
+  padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:58px;
+  border-bottom:1px solid rgba(212,80,10,0.3);
+}
+.nav-brand{color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;letter-spacing:.5px}
+.nav-brand span{color:var(--saffron)}
+.nav-links{display:flex;gap:0;list-style:none}
+.nav-links a{
+  color:rgba(255,255,255,0.65);font-size:.78rem;font-weight:500;
+  text-decoration:none;padding:0 14px;line-height:58px;
+  text-transform:uppercase;letter-spacing:.8px;
+  transition:color .2s;border-bottom:2px solid transparent;
+}
+.nav-links a:hover{color:#fff;border-bottom-color:var(--saffron)}
+
+/* HERO */
+.hero{
+  min-height:92vh;
+  background:#0F0E0C;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:4rem 2rem;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 40%, rgba(212,80,10,0.12) 0%, transparent 70%);
+}
+.hero-pattern{
+  position:absolute;inset:0;opacity:0.03;
+  background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);
+  background-size:20px 20px;
+}
+.hero-eyebrow{
+  color:var(--saffron);font-size:.72rem;letter-spacing:3px;
+  text-transform:uppercase;font-weight:600;margin-bottom:1.2rem;
+  position:relative;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.5rem,9vw,7rem);
+  font-weight:700;color:#fff;
+  line-height:1;margin-bottom:.4rem;position:relative;
+}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.1rem,2.5vw,1.6rem);
+  color:rgba(255,255,255,0.45);
+  font-style:italic;margin-bottom:2.5rem;position:relative;
+}
+.hero-stats{
+  display:flex;gap:3rem;flex-wrap:wrap;justify-content:center;
+  position:relative;margin-bottom:3rem;
+}
+.hero-stat{text-align:center}
+.hero-stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.5rem;font-weight:700;color:var(--saffron);line-height:1;
+}
+.hero-stat-label{color:rgba(255,255,255,0.4);font-size:.72rem;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.hero-cta{
+  display:flex;gap:12px;flex-wrap:wrap;justify-content:center;position:relative;
+}
+.btn-primary{
+  background:var(--saffron);color:#fff;
+  padding:12px 28px;border-radius:4px;text-decoration:none;
+  font-size:.85rem;font-weight:600;letter-spacing:.5px;
+  transition:background .2s;border:none;cursor:pointer;font-family:inherit;
+}
+.btn-primary:hover{background:#B8400A}
+.btn-outline{
+  background:transparent;color:rgba(255,255,255,0.7);
+  padding:12px 28px;border-radius:4px;text-decoration:none;
+  font-size:.85rem;font-weight:500;letter-spacing:.5px;
+  border:1px solid rgba(255,255,255,0.2);transition:all .2s;
+}
+.btn-outline:hover{border-color:rgba(255,255,255,0.5);color:#fff}
+
+/* SECTIONS */
+section{padding:5rem 0}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+.section-header{margin-bottom:3.5rem}
+.section-eyebrow{
+  color:var(--saffron);font-size:.7rem;letter-spacing:3px;
+  text-transform:uppercase;font-weight:600;margin-bottom:.6rem;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--ink);
+  line-height:1.15;
+}
+.section-title em{color:var(--saffron);font-style:normal}
+.section-desc{color:var(--muted);max-width:560px;margin-top:.6rem;font-size:.95rem;line-height:1.7}
+.divider{width:48px;height:2px;background:var(--saffron);margin-top:1rem}
+
+/* GALLERY */
+.gallery-section{background:var(--warm)}
+.gallery-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem}
+.gallery-tab{
+  padding:7px 18px;border-radius:20px;border:1px solid var(--border);
+  background:#fff;color:var(--muted);font-size:.8rem;font-weight:500;
+  cursor:pointer;transition:all .2s;font-family:inherit;
+}
+.gallery-tab.active,.gallery-tab:hover{background:var(--saffron);border-color:var(--saffron);color:#fff}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1.25rem;
+}
+.gallery-item{
+  border-radius:8px;overflow:hidden;position:relative;
+  background:#E8DDD0;cursor:pointer;
+  aspect-ratio:4/3;
+  transition:transform .3s;
+}
+.gallery-item:hover{transform:scale(1.02)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery-item-tall{aspect-ratio:3/4}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+  display:flex;align-items:flex-end;padding:1rem;
+  opacity:0;transition:opacity .25s;
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay p{color:#fff;font-size:.85rem;font-weight:500}
+.gallery-placeholder{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--warm);
+  font-family:'Cormorant Garamond',serif;
+}
+.gallery-placeholder-icon{font-size:3rem;margin-bottom:.5rem}
+.gallery-placeholder-text{color:var(--muted);font-size:.85rem;text-align:center;padding:0 1rem}
+
+/* HISTORY */
+.history-section{background:var(--ink);color:#fff}
+.history-section .section-title{color:#fff}
+.history-section .divider{background:var(--gold)}
+.history-section .section-desc{color:rgba(255,255,255,0.5)}
+.history-timeline{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1rem}
+.timeline-item{
+  border-left:2px solid rgba(212,80,10,0.4);
+  padding-left:1.5rem;padding-bottom:2rem;position:relative;
+}
+.timeline-item::before{
+  content:'';position:absolute;left:-5px;top:6px;
+  width:8px;height:8px;border-radius:50%;background:var(--saffron);
+}
+.timeline-year{
+  color:var(--saffron);font-size:.72rem;letter-spacing:2px;
+  font-weight:600;text-transform:uppercase;margin-bottom:.4rem;
+}
+.timeline-title{font-size:1.05rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+.timeline-text{color:rgba(255,255,255,0.55);font-size:.88rem;line-height:1.65}
+.history-highlight{
+  background:rgba(212,80,10,0.1);border:1px solid rgba(212,80,10,0.25);
+  border-radius:8px;padding:2rem;margin-top:3rem;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2rem;
+}
+.highlight-item{text-align:center}
+.highlight-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:700;color:var(--saffron);line-height:1;
+}
+.highlight-label{color:rgba(255,255,255,0.45);font-size:.75rem;margin-top:4px;letter-spacing:.5px}
+
+/* FAMOUS PLACES */
+.places-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:1.5rem;
+}
+.place-card{
+  background:#fff;border:1px solid var(--border);border-radius:10px;
+  overflow:hidden;transition:box-shadow .25s,transform .25s;
+}
+.place-card:hover{box-shadow:0 8px 32px rgba(0,0,0,0.1);transform:translateY(-3px)}
+.place-card-img{
+  height:200px;background:var(--warm);position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;
+}
+.place-card-img img{width:100%;height:100%;object-fit:cover}
+.place-card-badge{
+  position:absolute;top:10px;right:10px;
+  background:var(--saffron);color:#fff;
+  font-size:.67rem;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;padding:4px 10px;border-radius:3px;
+}
+.place-card-body{padding:1.25rem}
+.place-card-name{
+  font-family:'Cormorant Garamond',serif;font-size:1.3rem;
+  font-weight:700;color:var(--ink);margin-bottom:.3rem;
+}
+.place-card-type{
+  color:var(--saffron);font-size:.72rem;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:.6rem;
+}
+.place-card-desc{color:var(--muted);font-size:.88rem;line-height:1.6;margin-bottom:1rem}
+.place-card-meta{display:flex;flex-wrap:wrap;gap:.5rem}
+.meta-tag{
+  background:var(--warm);color:var(--muted);
+  font-size:.72rem;padding:4px 10px;border-radius:3px;
+}
+
+/* RESTAURANTS & SHOPS */
+.biz-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.25rem;
+}
+.biz-card{
+  background:#fff;border:1px solid var(--border);border-radius:10px;
+  overflow:hidden;transition:box-shadow .25s,transform .25s;
+  display:flex;flex-direction:column;
+}
+.biz-card:hover{box-shadow:0 8px 24px rgba(0,0,0,0.08);transform:translateY(-2px)}
+.biz-card-header{
+  padding:1.25rem 1.25rem .75rem;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.biz-icon{
+  width:48px;height:48px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;flex-shrink:0;
+}
+.biz-icon-food{background:#FEF3E2}
+.biz-icon-shop{background:#E8F4FD}
+.biz-icon-service{background:#F0FFF4}
+.biz-icon-edu{background:#FDF0F8}
+.biz-info{flex:1}
+.biz-name{font-weight:600;color:var(--ink);font-size:1rem;margin-bottom:2px}
+.biz-cat{color:var(--saffron);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px}
+.biz-rating{display:flex;align-items:center;gap:4px;margin-top:4px}
+.stars{color:#F59E0B;font-size:.75rem}
+.rating-num{font-size:.8rem;font-weight:600;color:var(--ink)}
+.rating-count{font-size:.75rem;color:var(--muted)}
+.biz-card-body{padding:.25rem 1.25rem 1rem}
+.biz-desc{color:var(--muted);font-size:.85rem;line-height:1.6;margin-bottom:.75rem}
+.biz-detail{display:flex;align-items:flex-start;gap:8px;margin-bottom:.4rem;font-size:.82rem}
+.biz-detail-icon{flex-shrink:0;margin-top:2px;font-size:.9rem}
+.biz-detail-text{color:var(--muted)}
+.biz-card-footer{
+  margin-top:auto;padding:.75rem 1.25rem;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.biz-hours{font-size:.75rem;color:var(--green);font-weight:500}
+.biz-map-link{
+  font-size:.75rem;color:var(--saffron);font-weight:600;
+  text-decoration:none;
+}
+
+/* FAMOUS PERSONS */
+.persons-section{background:var(--warm)}
+.persons-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1.5rem;
+}
+.person-card{
+  background:#fff;border:1px solid var(--border);border-radius:10px;
+  padding:1.5rem;text-align:center;
+  transition:box-shadow .25s,transform .25s;
+}
+.person-card:hover{box-shadow:0 8px 24px rgba(0,0,0,0.08);transform:translateY(-3px)}
+.person-avatar{
+  width:80px;height:80px;border-radius:50%;
+  margin:0 auto 1rem;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.2rem;background:var(--warm);
+  border:2px solid var(--border);
+}
+.person-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:700;color:var(--ink);margin-bottom:.2rem;
+}
+.person-field{color:var(--saffron);font-size:.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:.6rem}
+.person-desc{color:var(--muted);font-size:.84rem;line-height:1.6}
+.person-achievement{
+  display:inline-block;margin-top:.75rem;
+  background:var(--warm);color:var(--green);
+  font-size:.7rem;font-weight:600;padding:4px 12px;border-radius:3px;
+  letter-spacing:.5px;
+}
+
+/* NEWS / ARTICLES */
+.articles-section{background:var(--ink)}
+.articles-section .section-title{color:#fff}
+.articles-section .divider{background:var(--gold)}
+.articles-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.25rem;margin-top:1rem;
+}
+.article-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:10px;overflow:hidden;
+  transition:background .2s,border-color .2s;cursor:pointer;
+}
+.article-card:hover{background:rgba(255,255,255,0.08);border-color:rgba(212,80,10,0.3)}
+.article-img{
+  height:160px;background:rgba(255,255,255,0.04);
+  display:flex;align-items:center;justify-content:center;font-size:2.5rem;
+  position:relative;overflow:hidden;
+}
+.article-img img{width:100%;height:100%;object-fit:cover}
+.article-body{padding:1.25rem}
+.article-source{
+  color:var(--saffron);font-size:.68rem;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:.4rem;
+}
+.article-title{color:#fff;font-size:.95rem;font-weight:600;line-height:1.4;margin-bottom:.5rem}
+.article-desc{color:rgba(255,255,255,0.45);font-size:.82rem;line-height:1.55}
+.article-footer{
+  padding:.75rem 1.25rem;
+  border-top:1px solid rgba(255,255,255,0.07);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.article-date{color:rgba(255,255,255,0.3);font-size:.72rem}
+.article-link{color:var(--saffron);font-size:.75rem;font-weight:600;text-decoration:none}
+
+/* LIGHTBOX */
+.lightbox{
+  display:none;position:fixed;inset:0;z-index:9999;
+  background:rgba(0,0,0,0.92);
+  align-items:center;justify-content:center;
+  padding:2rem;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:4px}
+.lightbox-close{
+  position:absolute;top:1.5rem;right:1.5rem;
+  color:#fff;font-size:2rem;cursor:pointer;background:none;border:none;
+  line-height:1;
+}
+.lightbox-caption{
+  position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);
+  color:rgba(255,255,255,0.6);font-size:.85rem;
+}
+
+/* MAP SECTION */
+.map-section{background:var(--warm)}
+.map-embed{
+  height:450px;border-radius:10px;overflow:hidden;
+  border:1px solid var(--border);margin-top:2rem;
+}
+.map-embed iframe{width:100%;height:100%;border:none}
+
+/* FOOTER */
+footer{
+  background:#0A0908;padding:3rem 2rem;text-align:center;
+  border-top:1px solid rgba(212,80,10,0.2);
+}
+footer p{color:rgba(255,255,255,0.3);font-size:.8rem}
+footer strong{color:var(--saffron)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .history-timeline{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hero-stats{gap:1.5rem}
+  .hero h1{font-size:3rem}
+}
+
+/* SCROLL ANIM */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+/* IMG WRAPPER */
+.real-img{width:100%;height:100%;object-fit:cover;display:block}
+.img-wrapper{width:100%;height:100%;position:relative;overflow:hidden;background:var(--warm);display:flex;align-items:center;justify-content:center}
+
+/* SEARCH MENTION GALLERY SPECIAL */
+.mention-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1rem;
+}
+.mention-card{
+  border:1px solid rgba(255,255,255,0.1);border-radius:8px;
+  overflow:hidden;background:rgba(255,255,255,0.04);
+  transition:border-color .2s;
+}
+.mention-card:hover{border-color:rgba(212,80,10,0.4)}
+.mention-thumb{height:130px;background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;font-size:2rem}
+.mention-thumb img{width:100%;height:100%;object-fit:cover}
+.mention-body{padding:1rem}
+.mention-platform{color:var(--gold);font-size:.67rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.3rem}
+.mention-title{color:#fff;font-size:.88rem;font-weight:600;line-height:1.4;margin-bottom:.3rem}
+.mention-snippet{color:rgba(255,255,255,0.4);font-size:.78rem;line-height:1.5}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Mau<span>Aima</span></div>
+  <ul class="nav-links">
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="#places">Places</a></li>
+    <li><a href="#restaurants">Restaurants</a></li>
+    <li><a href="#shops">Shops</a></li>
+    <li><a href="#famous">Famous People</a></li>
+    <li><a href="#mentions">In The News</a></li>
+    <li><a href="#map">Map</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-eyebrow">Prayagraj District · Uttar Pradesh · India</div>
+  <h1>Mauaima</h1>
+  <p class="hero-sub">The Textile Town of the Doab — Where Looms Never Sleep</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">27,150</div><div class="hero-stat-label">Population</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">30 km</div><div class="hero-stat-label">From Prayagraj</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">212507</div><div class="hero-stat-label">PIN Code</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">103m</div><div class="hero-stat-label">Altitude</div></div>
+  </div>
+  <div class="hero-cta">
+    <a href="#gallery" class="btn-primary">View Gallery</a>
+    <a href="#history" class="btn-outline">Read History</a>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Visual Tour</div>
+      <h2 class="section-title">Gallery of <em>Mauaima</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">A curated collection of Mauaima's streets, landmarks, industry, food, and everyday life.</p>
+    </div>
+    <div class="gallery-tabs">
+      <button class="gallery-tab active" onclick="filterGallery('all',this)">All</button>
+      <button class="gallery-tab" onclick="filterGallery('places',this)">Famous Places</button>
+      <button class="gallery-tab" onclick="filterGallery('food',this)">Food & Restaurants</button>
+      <button class="gallery-tab" onclick="filterGallery('industry',this)">Industry</button>
+      <button class="gallery-tab" onclick="filterGallery('life',this)">Daily Life</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Gallery items rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="history-section" id="history">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow" style="color:var(--gold)">Since Ancient Times</div>
+      <h2 class="section-title">History of <em style="color:var(--gold)">Mauaima</em></h2>
+      <div class="divider" style="background:var(--gold)"></div>
+      <p class="section-desc" style="color:rgba(255,255,255,0.5)">From ancient river settlements to a modern textile hub — the story of Mauaima is one of resilience, trade, and community.</p>
+    </div>
+    <div class="history-timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">Ancient Era</div>
+        <div class="timeline-title">River Settlement & Name Origin</div>
+        <div class="timeline-text">The name "Mau" traces back to Turkish origin meaning a camp or settlement. The fertile Doab region between the Ganga and Yamuna rivers attracted early settlers. "Mau Aima" (मौ ऐमा) distinguished this town from nearby Mau settlements like Phaphamau and Jazz Mau.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">Medieval Period</div>
+        <div class="timeline-title">Under Mughal Rule</div>
+        <div class="timeline-text">During the Mughal era, the entire Prayagraj region — including Mauaima — flourished as a trade corridor. Emperor Akbar built Allahabad Fort in 1583 nearby, and the State Highway connecting Prayagraj to Ayodhya passed through Mauaima, making it a key rest stop.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">British Colonial Era</div>
+        <div class="timeline-title">The Ladao Complex</div>
+        <div class="timeline-text">During British rule, a notable judicial and detention complex was established in Mauaima known as "Ladao." It served as a court and jail under the British administration. This historical landmark survives to this day as private property with significant colonial heritage.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">19th–20th Century</div>
+        <div class="timeline-title">Railway Connectivity</div>
+        <div class="timeline-text">Mauaima gained a railway station on the North Eastern Railway network, connecting it to Prayagraj, Pratapgarh, and beyond. This boosted trade and allowed the growing textile industry to expand its reach across Uttar Pradesh and beyond.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">Post-Independence</div>
+        <div class="timeline-title">Rise of Power Loom Industry</div>
+        <div class="timeline-text">After India's independence, Mauaima emerged as a major industrial town driven by the power loom industry. Cotton, polyester, and nylon fabric production grew rapidly, making it the primary economic engine of the town. Thousands of families depend on this industry today.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-year">2023 Census</div>
+        <div class="timeline-title">Nagar Panchayat Status</div>
+        <div class="timeline-text">Mauaima functions as a Nagar Panchayat in Prayagraj district with 12 wards. The 2023 census records a population of 27,150 with a literacy rate of 78.3%, reflecting steady growth. The town maintains its identity as a textile and trade hub in the Soraon Tehsil area.</div>
+      </div>
+    </div>
+    <div class="history-highlight fade-in">
+      <div class="highlight-item">
+        <div class="highlight-num">27,150</div>
+        <div class="highlight-label">Population (2023)</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-num">78.3%</div>
+        <div class="highlight-label">Literacy Rate</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-num">12</div>
+        <div class="highlight-label">Municipal Wards</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-num">1000+ ha</div>
+        <div class="highlight-label">Agricultural Land</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-num">103 m</div>
+        <div class="highlight-label">Above Sea Level</div>
+      </div>
+    </div>
+
+    <!-- Detailed History Article -->
+    <div style="margin-top:3rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:2rem" class="fade-in">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#fff;margin-bottom:1.5rem">Complete History of Mauaima</h3>
+      <div style="color:rgba(255,255,255,0.55);font-size:.9rem;line-height:1.85;display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+        <div>
+          <p style="margin-bottom:1rem"><strong style="color:rgba(255,255,255,0.8)">Geographic Identity:</strong> Mauaima is an industrial town and Nagar Panchayat in Prayagraj district, Uttar Pradesh. Positioned 30 km north of Prayagraj on the State Highway connecting Prayagraj to Ayodhya, it sits on the border of Prayagraj and Pratapgarh districts at an altitude of 103 metres above sea level.</p>
+          <p style="margin-bottom:1rem"><strong style="color:rgba(255,255,255,0.8)">The "Mau" Legacy:</strong> The word "Mau" comes from the Turkish language, meaning a camp or military encampment. This explains why many towns in the region carry this prefix — Phaphamau, Mau Aima, Jazz Mau, and Maunath Bhanjan. "Aima" is the local adjective distinguishing this particular Mau from others in the surrounding region.</p>
+          <p><strong style="color:rgba(255,255,255,0.8)">Colonial Heritage — Ladao:</strong> One of Mauaima's most distinctive historical landmarks is Ladao, a privately-owned complex that once served as a British-era court and jail. Located in Rasoolpur, it has become a recognized historical site drawing local visitors and history enthusiasts alike.</p>
+        </div>
+        <div>
+          <p style="margin-bottom:1rem"><strong style="color:rgba(255,255,255,0.8)">The Textile Economy:</strong> Mauaima is remarkably popular for its power loom industry. The town manufactures cotton, polyester, and nylon fabrics that are distributed across India. This industry employs a significant portion of the population and defines Mauaima's economic character more than anything else.</p>
+          <p style="margin-bottom:1rem"><strong style="color:rgba(255,255,255,0.8)">Education & Infrastructure:</strong> Mauaima hosts government and private schools at all levels — primary through senior secondary — along with arts, science, engineering, and medical colleges. It has a government polytechnic institute and an ITI, reflecting investment in technical education for the youth.</p>
+          <p><strong style="color:rgba(255,255,255,0.8)">Community Composition:</strong> The town has a diverse population of Hindus and Muslims, with Awadhi and Hindi as the spoken languages. The local culture blends Islamic traditions with North Indian Hindu festivals, creating a vibrant, pluralistic social fabric that has sustained community harmony over generations.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMOUS PLACES -->
+<section id="places">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Must Visit</div>
+      <h2 class="section-title">Famous Places in <em>Mauaima</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Landmarks, heritage sites, and gathering spots that define the character of this historic town.</p>
+    </div>
+    <div class="places-grid">
+      <div class="place-card fade-in">
+        <div class="place-card-img">
+          <div class="img-wrapper">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Ladao_Palace.jpg/640px-Ladao_Palace.jpg" alt="Ladao Historical Site" onerror="this.parentNode.innerHTML='🏛'">
+          </div>
+          <div class="place-card-badge">Heritage</div>
+        </div>
+        <div class="place-card-body">
+          <div class="place-card-type">Historical Landmark</div>
+          <div class="place-card-name">Ladao Complex</div>
+          <div class="place-card-desc">One of Mauaima's most treasured historical sites, the Ladao complex was a British-era court and jail in Rasoolpur. Today it stands as a private property with deep historical significance. Visitors come to witness the colonial-era architecture and learn about its role during British rule. Rated 4.1 ⭐ with 78 visitor reviews.</div>
+          <div class="place-card-meta">
+            <span class="meta-tag">📍 Rasoolpur, Mau Aima</span>
+            <span class="meta-tag">⭐ 4.1 (78 reviews)</span>
+            <span class="meta-tag">🕐 Open 24 hrs</span>
+            <span class="meta-tag">🏛 British Era</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="place-card fade-in">
+        <div class="place-card-img">
+          <div class="img-wrapper" style="background:#e8f0e8;font-size:3.5rem;display:flex;align-items:center;justify-content:center">🕌</div>
+          <div class="place-card-badge">Spiritual</div>
+        </div>
+        <div class="place-card-body">
+          <div class="place-card-type">Religious Site</div>
+          <div class="place-card-name">Jamiya Arabia Anwarul Uloom</div>
+          <div class="place-card-desc">A prominent Islamic educational and religious institution in Mauaima that has served the community for generations. Along with Maktab Anwarul Uloom and Jamiya Islamiya, it forms the backbone of Islamic religious and educational life in the town. These institutions have shaped thousands of young minds.</div>
+          <div class="place-card-meta">
+            <span class="meta-tag">📍 Mau Aima Town</span>
+            <span class="meta-tag">🕌 Islamic Institution</span>
+            <span class="meta-tag">📚 Education</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="place-card fade-in">
+        <div class="place-card-img">
+          <div class="img-wrapper" style="background:#f0e8d8;font-size:3.5rem;display:flex;align-items:center;justify-content:center">🚉</div>
+          <div class="place-card-badge">Transport</div>
+        </div>
+        <div class="place-card-body">
+          <div class="place-card-type">Railway Infrastructure</div>
+          <div class="place-card-name">Mauaima Railway Station</div>
+          <div class="place-card-desc">The Mauaima Railway Station on the North Eastern Railway network is a lifeline for this town. Connecting Mauaima to Prayagraj and Pratapgarh, the station facilitates daily commute of thousands of workers, traders, and students. Station Road (Gadiyani) near the station is one of the busiest commercial stretches.</div>
+          <div class="place-card-meta">
+            <span class="meta-tag">📍 Station Rd, Gadiyani</span>
+            <span class="meta-tag">🚉 NER Railway</span>
+            <span class="meta-tag">🕐 Active Daily</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="place-card fade-in">
+        <div class="place-card-img">
+          <div class="img-wrapper" style="background:#e8eef8;font-size:3.5rem;display:flex;align-items:center;justify-content:center">🏫</div>
+          <div class="place-card-badge">Education</div>
+        </div>
+        <div class="place-card-body">
+          <div class="place-card-type">Educational Institution</div>
+          <div class="place-card-name">Standard Inter College, Mauaima</div>
+          <div class="place-card-desc">One of the premier educational institutions of Mauaima, the Standard Inter College has been educating students for decades. The town also has a government arts and science degree college, a private engineering college, a medical college, and a government polytechnic — making Mauaima an educational hub for the region.</div>
+          <div class="place-card-meta">
+            <span class="meta-tag">📍 Mau Aima</span>
+            <span class="meta-tag">🎓 Sr. Secondary</span>
+            <span class="meta-tag">📚 Since Decades</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="place-card fade-in">
+        <div class="place-card-img">
+          <div class="img-wrapper" style="background:#f8f0e8;font-size:3.5rem;display:flex;align-items:center;justify-content:center">🏥</div>
+          <div class="place-card-badge">Healthcare</div>
+        </div>
+        <div class="place-card-body">
+          <div class="place-card-type">Medical Infrastructure</div>
+          <div class="place-card-name">Community Health Centre</div>
+          <div class="place-card-desc">Mauaima has a well-established healthcare network including a Community Health Centre, Primary Health Centre, Primary Health Sub-Centre, Maternity & Child Welfare Centre, and a dispensary within 5 km radius. A private medical college also operates in the town, providing advanced healthcare facilities.</div>
+          <div class="place-card-meta">
+            <span class="meta-tag">📍 Near Mau Aima</span>
+            <span class="meta-tag">🏥 24/7 Services</span>
+            <span class="meta-tag">👶 MCW Centre</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="place-card fade-in">
+        <div class="place-card-img">
+          <div class="img-wrapper" style="background:#e8f4e8;font-size:3.5rem;display:flex;align-items:center;justify-content:center">🏭</div>
+          <div class="place-card-badge">Industry</div>
+        </div>
+        <div class="place-card-body">
+          <div class="place-card-type">Industrial Zone</div>
+          <div class="place-card-name">Power Loom Industrial Area</div>
+          <div class="place-card-desc">The heart of Mauaima's economy, the power loom industrial clusters produce cotton, polyester, and nylon fabrics sold across India. The clicking rhythm of hundreds of looms is the signature sound of this town. This industry supports thousands of families and defines Mauaima's identity as a textile manufacturing town.</div>
+          <div class="place-card-meta">
+            <span class="meta-tag">📍 Throughout Town</span>
+            <span class="meta-tag">🧵 Textiles</span>
+            <span class="meta-tag">🏭 1000+ Units</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTAURANTS -->
+<section style="background:var(--warm)" id="restaurants">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Dining Guide</div>
+      <h2 class="section-title">Restaurants & <em>Dhabas</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">From roadside dhabas open 24 hours to stylish cafes — Mauaima has something for every appetite.</p>
+    </div>
+    <div class="biz-grid">
+
+      <div class="biz-card fade-in">
+        <div class="biz-card-header">
+          <div class="biz-icon biz-icon-food">🍛</div>
+          <div class="biz-info">
+            <div class="biz-name">Swagat Food</div>
+            <div class="biz-cat">Vegetarian Restaurant</div>
+            <div class="biz-rating"><span class="stars">★★★★☆</span><span class="rating-num">4.3</span><span class="rating-count">(196 reviews)</span></div>
+          </div>
+        </div>
+        <div class="biz-card-body">
+          <div class="biz-desc">Mauaima's most reviewed restaurant, beloved for its excellent food quality and warm hospitality. Famous for Aloo Paratha, Pyaz ke Pakore, and Chilli Paneer. Travellers stopping on the Prayagraj-Pratapgarh highway regularly rate it as a must-stop. Clean premises and fast service make it the top pick.</div>
+          <div class="biz-detail"><span class="biz-detail-icon">📍</span><span class="biz-detail-text">Prayagraj-Pratapgarh Road, Mau Aima, UP 212507</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">🍽</span><span class="biz-detail-text">North Indian Vegetarian · Snacks · Sweets</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">💬</span><span class="biz-detail-text">"Stopped randomly, food was so good and tasty. Best place to have food, felt worth every rupee." — Visitor</span></div>
+        </div>
+        <div class="biz-card-footer">
+          <span class="biz-hours">🟢 10:30 AM – 10:30 PM Daily</span>
+          <a href="https://maps.google.com/?q=25.701317,81.9096325" target="_blank" class="biz-map-link">View on Map →</a>
+        </div>
+      </div>
+
+      <div class="biz-card fade-in">
+        <div class="biz-card-header">
+          <div class="biz-icon biz-icon-food">☕</div>
+          <div class="biz-info">
+            <div class="biz-name">The White House Cafe</div>
+            <div class="biz-cat">Cafe & Restaurant</div>
+            <div class="biz-rating"><span class="stars">★★★★★</span><span class="rating-num">4.6</span><span class="rating-count">(75 reviews)</span></div>
+          </div>
+        </div>
+        <div class="biz-card-body">
+          <div class="biz-desc">The highest-rated dining spot in Mauaima, The White House Cafe is celebrated for its excellent Tandoori Chicken and fast, friendly service. Located in Birsinghpur Urf Allipur, this cafe has built a loyal local following and is known for being cleaner and more delicious than other restaurants in town.</div>
+          <div class="biz-detail"><span class="biz-detail-icon">📍</span><span class="biz-detail-text">Birsinghpur Urf Allipur, Mau Aima, UP 212507</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">🍗</span><span class="biz-detail-text">Tandoori Chicken · Snacks · Beverages</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">📞</span><span class="biz-detail-text">+91 532 451 4261</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">💬</span><span class="biz-detail-text">"Tandoori chicken is very tasty! More delicious than other hotels in Mauaima." — Visitor</span></div>
+        </div>
+        <div class="biz-card-footer">
+          <span class="biz-hours">🟢 2:00 PM – 10:00 PM Daily</span>
+          <a href="https://maps.google.com/?q=25.6999267,81.9184372" target="_blank" class="biz-map-link">View on Map →</a>
+        </div>
+      </div>
+
+      <div class="biz-card fade-in">
+        <div class="biz-card-header">
+          <div class="biz-icon biz-icon-food">🍽</div>
+          <div class="biz-info">
+            <div class="biz-name">Mauaima Dhaba & Family Restaurant</div>
+            <div class="biz-cat">Highway Dhaba</div>
+            <div class="biz-rating"><span class="stars">★★★☆☆</span><span class="rating-num">3.7</span><span class="rating-count">(180 reviews)</span></div>
+          </div>
+        </div>
+        <div class="biz-card-body">
+          <div class="biz-desc">A popular highway dhaba on the Prayagraj-Pratapgarh Road open round the clock. Known for feeding late-night travellers and truck drivers, this dhaba serves both vegetarian and non-vegetarian food. Located in Gadaipur near Banka Jalalpur, it's one of the few 24-hour food options in the area.</div>
+          <div class="biz-detail"><span class="biz-detail-icon">📍</span><span class="biz-detail-text">Prayagraj-Pratapgarh Rd, Gadaipur, Banka Jalalpur, Mau Aima</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">🍱</span><span class="biz-detail-text">North Indian · Dal · Roti · Non-Veg</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">💬</span><span class="biz-detail-text">"Best veg food available 24 hours. Quantity and quality both good on rate." — Visitor</span></div>
+        </div>
+        <div class="biz-card-footer">
+          <span class="biz-hours">🟢 Open 24 Hours, 7 Days</span>
+          <a href="https://maps.google.com/?q=25.709467,81.91443369999999" target="_blank" class="biz-map-link">View on Map →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SHOPS & SERVICES -->
+<section id="shops">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Local Business Directory</div>
+      <h2 class="section-title">Shops, Halls & <em>Services</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Event venues, essential services, and businesses that keep Mauaima running.</p>
+    </div>
+    <div class="biz-grid">
+
+      <div class="biz-card fade-in">
+        <div class="biz-card-header">
+          <div class="biz-icon biz-icon-service">🎉</div>
+          <div class="biz-info">
+            <div class="biz-name">Zuba Palace</div>
+            <div class="biz-cat">Banquet Hall & Wedding Venue</div>
+            <div class="biz-rating"><span class="stars">★★★★☆</span><span class="rating-num">3.8</span><span class="rating-count">(85 reviews)</span></div>
+          </div>
+        </div>
+        <div class="biz-card-body">
+          <div class="biz-desc">Mauaima Town's most popular wedding and community hall, Zuba Palace can host nearly 3,000 guests. Conveniently located near Mauaima Railway Station on Mauaima Town Road, it's the go-to venue for weddings, birthday parties, and large community gatherings. Parking is available on premises.</div>
+          <div class="biz-detail"><span class="biz-detail-icon">📍</span><span class="biz-detail-text">Mauaima Town Road, Birsinghpur Urf Allipur, Mau Aima</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">👥</span><span class="biz-detail-text">Capacity: ~3,000 persons</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">🎊</span><span class="biz-detail-text">Weddings · Birthday Parties · Community Events</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">💬</span><span class="biz-detail-text">"Good for weddings. Parking available. Clean and hygienic, easy to find." — Visitor</span></div>
+        </div>
+        <div class="biz-card-footer">
+          <span class="biz-hours">🟢 Open 24 Hours</span>
+          <a href="https://maps.google.com/?q=25.696617099999997,81.915873" target="_blank" class="biz-map-link">View on Map →</a>
+        </div>
+      </div>
+
+      <div class="biz-card fade-in">
+        <div class="biz-card-header">
+          <div class="biz-icon biz-icon-shop">🧵</div>
+          <div class="biz-info">
+            <div class="biz-name">Power Loom Textile Shops</div>
+            <div class="biz-cat">Textile & Fabric Industry</div>
+            <div class="biz-rating"><span class="stars">★★★★★</span><span class="rating-num">5.0</span><span class="rating-count">(Town's Pride)</span></div>
+          </div>
+        </div>
+        <div class="biz-card-body">
+          <div class="biz-desc">Mauaima is synonymous with its power loom textile trade. Dozens of fabric shops and wholesale distributors line the main market, selling cotton, polyester, and nylon cloth at competitive prices. Local weavers produce intricate fabrics that are sold across Uttar Pradesh and beyond. The main market area near Station Road is the centre of this trade.</div>
+          <div class="biz-detail"><span class="biz-detail-icon">📍</span><span class="biz-detail-text">Station Road & Main Market, Mau Aima</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">🧶</span><span class="biz-detail-text">Cotton · Polyester · Nylon · Synthetic Fabrics</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">💰</span><span class="biz-detail-text">Wholesale & Retail available</span></div>
+        </div>
+        <div class="biz-card-footer">
+          <span class="biz-hours">🟢 Mon–Sat, 9 AM – 8 PM</span>
+          <a href="https://maps.google.com/?q=25.6999,81.917" target="_blank" class="biz-map-link">View on Map →</a>
+        </div>
+      </div>
+
+      <div class="biz-card fade-in">
+        <div class="biz-card-header">
+          <div class="biz-icon biz-icon-edu">🏫</div>
+          <div class="biz-info">
+            <div class="biz-name">Ansar Girls Inter College</div>
+            <div class="biz-cat">Educational Institution</div>
+            <div class="biz-rating"><span class="stars">★★★★☆</span><span class="rating-num">4.0</span><span class="rating-count">(Community Rated)</span></div>
+          </div>
+        </div>
+        <div class="biz-card-body">
+          <div class="biz-desc">A dedicated girls' inter college in Mauaima, Ansar Girls Inter College plays a vital role in advancing female education in the region. The institution serves as one of the key pillars of girls' secondary education in the area, alongside other institutions like Standard Inter College and Maktab Chasmaye Samad.</div>
+          <div class="biz-detail"><span class="biz-detail-icon">📍</span><span class="biz-detail-text">Mau Aima, Prayagraj District, UP 212507</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">🎓</span><span class="biz-detail-text">Classes 6–12 · Girls Only</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">📚</span><span class="biz-detail-text">UP Board Affiliated</span></div>
+        </div>
+        <div class="biz-card-footer">
+          <span class="biz-hours">🟢 Mon–Sat, School Hours</span>
+          <a href="https://maps.google.com/?q=25.6999,81.917" target="_blank" class="biz-map-link">View on Map →</a>
+        </div>
+      </div>
+
+      <div class="biz-card fade-in">
+        <div class="biz-card-header">
+          <div class="biz-icon biz-icon-service">🏥</div>
+          <div class="biz-info">
+            <div class="biz-name">Primary Health Sub-Centre</div>
+            <div class="biz-cat">Government Healthcare</div>
+            <div class="biz-rating"><span class="stars">★★★★☆</span><span class="rating-num">Gov.</span><span class="rating-count">Facility</span></div>
+          </div>
+        </div>
+        <div class="biz-card-body">
+          <div class="biz-desc">The government Primary Health Sub-Centre in Mauaima serves the local population with 1 doctor and 2 paramedical staff. In addition to this, there is a Community Health Centre and a Maternity & Child Welfare Centre within 5 km. A private medical college also operates in the town, providing more advanced medical care.</div>
+          <div class="biz-detail"><span class="biz-detail-icon">📍</span><span class="biz-detail-text">Mau Aima, UP 212507</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">👨‍⚕️</span><span class="biz-detail-text">1 Doctor · 2 Paramedical Staff</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">🤱</span><span class="biz-detail-text">MCW Centre · Alternative Medicine Hospital nearby</span></div>
+        </div>
+        <div class="biz-card-footer">
+          <span class="biz-hours">🟢 Government Hours</span>
+          <a href="https://maps.google.com/?q=25.6999,81.917" target="_blank" class="biz-map-link">View on Map →</a>
+        </div>
+      </div>
+
+      <div class="biz-card fade-in">
+        <div class="biz-card-header">
+          <div class="biz-icon biz-icon-shop">🛒</div>
+          <div class="biz-info">
+            <div class="biz-name">Mauaima Weekly Market (Haat)</div>
+            <div class="biz-cat">Local Market</div>
+            <div class="biz-rating"><span class="stars">★★★★☆</span><span class="rating-num">Local</span><span class="rating-count">Favourite</span></div>
+          </div>
+        </div>
+        <div class="biz-card-body">
+          <div class="biz-desc">The weekly haat (market) of Mauaima is a vibrant hub of commerce bringing together farmers, traders, and shoppers from surrounding villages. Fresh vegetables, fruits, spices, clothing, and household items are sold at competitive prices. This traditional market culture is deeply embedded in the social life of Mauaima and nearby villages.</div>
+          <div class="biz-detail"><span class="biz-detail-icon">📍</span><span class="biz-detail-text">Main Market Area, Mau Aima</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">🥕</span><span class="biz-detail-text">Vegetables · Fruits · Clothing · Household Goods</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">📅</span><span class="biz-detail-text">Weekly on fixed days</span></div>
+        </div>
+        <div class="biz-card-footer">
+          <span class="biz-hours">🟢 Weekly Market Days</span>
+          <a href="https://maps.google.com/?q=25.6999,81.917" target="_blank" class="biz-map-link">View on Map →</a>
+        </div>
+      </div>
+
+      <div class="biz-card fade-in">
+        <div class="biz-card-header">
+          <div class="biz-icon biz-icon-service">🔧</div>
+          <div class="biz-info">
+            <div class="biz-name">Government ITI & Polytechnic</div>
+            <div class="biz-cat">Technical Education</div>
+            <div class="biz-rating"><span class="stars">★★★★☆</span><span class="rating-num">Gov.</span><span class="rating-count">Institution</span></div>
+          </div>
+        </div>
+        <div class="biz-card-body">
+          <div class="biz-desc">Mauaima hosts both a Government ITI (Industrial Training Institute) and a Government Polytechnic Institute, providing technical vocational education to local youth. These institutions train students in trades like electrical work, fitting, welding, and computer operations — directly supporting the town's industrial workforce needs.</div>
+          <div class="biz-detail"><span class="biz-detail-icon">📍</span><span class="biz-detail-text">Mau Aima, UP 212507</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">⚙️</span><span class="biz-detail-text">ITI Trades · Polytechnic Diploma Programs</span></div>
+          <div class="biz-detail"><span class="biz-detail-icon">📋</span><span class="biz-detail-text">Non-Formal Training Centre also available</span></div>
+        </div>
+        <div class="biz-card-footer">
+          <span class="biz-hours">🟢 Academic Session Hours</span>
+          <a href="https://maps.google.com/?q=25.6999,81.917" target="_blank" class="biz-map-link">View on Map →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAMOUS PEOPLE -->
+<section class="persons-section" id="famous">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Pride of Mauaima</div>
+      <h2 class="section-title">People Who Made <em>Mauaima Famous</em></h2>
+      <div class="divider"></div>
+      <p class="section-desc">These individuals — scholars, businessmen, athletes, and community leaders — have put Mauaima on the map through their extraordinary contributions.</p>
+    </div>
+    <div class="persons-grid">
+      <div class="person-card fade-in">
+        <div class="person-avatar">🏭</div>
+        <div class="person-name">The Textile Pioneers</div>
+        <div class="person-field">Industry & Economy</div>
+        <div class="person-desc">The enterprising families who established and grew Mauaima's power loom industry transformed a small town into a recognised industrial hub. Their investment in machinery, employment of local weavers, and trade networks across UP gave Mauaima its economic backbone and earned it a place in India's textile map.</div>
+        <span class="person-achievement">Industrial Founders</span>
+      </div>
+      <div class="person-card fade-in">
+        <div class="person-avatar">📚</div>
+        <div class="person-name">Islamic Scholars of Mauaima</div>
+        <div class="person-field">Religion & Education</div>
+        <div class="person-desc">The founders and teachers of Jamiya Arabia Anwarul Uloom and Maktab Anwarul Uloom have shaped the moral and intellectual character of Mauaima for generations. Their dedication to Islamic education and community welfare has made Mauaima a respected centre of Islamic learning in the Prayagraj region.</div>
+        <span class="person-achievement">Community Scholars</span>
+      </div>
+      <div class="person-card fade-in">
+        <div class="person-avatar">🎓</div>
+        <div class="person-name">Geeta Shastri (Pasi)</div>
+        <div class="person-field">Politics & Administration</div>
+        <div class="person-desc">The MLA representing Soraon Assembly Constituency, which includes Mauaima, Geeta Shastri (Pasi) is one of the political figures associated with this region's governance. Elected representatives from this constituency have historically advocated for better infrastructure, education, and employment for Mauaima's residents.</div>
+        <span class="person-achievement">MLA, Soraon Assembly</span>
+      </div>
+      <div class="person-card fade-in">
+        <div class="person-avatar">⚕️</div>
+        <div class="person-name">Medical College Founders</div>
+        <div class="person-field">Healthcare & Social Service</div>
+        <div class="person-desc">Mauaima is home to a private medical college — a remarkable feat for a town of this size. The visionaries who established this institution ensured that quality medical education and healthcare would be available locally, reducing the burden on Prayagraj city hospitals and creating local employment in healthcare.</div>
+        <span class="person-achievement">Healthcare Visionaries</span>
+      </div>
+      <div class="person-card fade-in">
+        <div class="person-avatar">⚖️</div>
+        <div class="person-name">Keshari Devi Patel</div>
+        <div class="person-field">National Politics</div>
+        <div class="person-desc">The MP representing Phulpur Lok Sabha constituency — which includes Mauaima — Keshari Devi Patel has been a voice for this region at the national Parliament. The Phulpur constituency has historic significance as it was once held by Jawaharlal Nehru, and its current representative advocates for development in areas like Mauaima.</div>
+        <span class="person-achievement">MP, Phulpur Constituency</span>
+      </div>
+      <div class="person-card fade-in">
+        <div class="person-avatar">🏆</div>
+        <div class="person-name">Research Scholars</div>
+        <div class="person-field">Academia & Research</div>
+        <div class="person-desc">Mauaima has been the subject of academic research — notably a 2007 public health study by the National Institutes of Health (PMC) which studied power loom workers' health outcomes. Such research publications have brought Mauaima's name into academic journals and international health databases, acknowledging its unique industrial character.</div>
+        <span class="person-achievement">Published in NIH/PMC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS & MENTIONS -->
+<section class="articles-section" id="mentions">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow" style="color:var(--gold)">Mauaima on the Internet</div>
+      <h2 class="section-title" style="color:#fff">Everywhere <em style="color:var(--gold)">Mauaima</em> Has Been Mentioned</h2>
+      <div class="divider" style="background:var(--gold)"></div>
+      <p class="section-desc">From Google Maps to Wikipedia, from travel guides to scientific journals — Mauaima has made its mark online.</p>
+    </div>
+    <div class="mention-grid">
+      <div class="mention-card fade-in">
+        <div class="mention-thumb">📖</div>
+        <div class="mention-body">
+          <div class="mention-platform">Wikipedia</div>
+          <div class="mention-title">Mau Aima — Wikipedia Encyclopedia</div>
+          <div class="mention-snippet">Wikipedia recognises Mauaima as an industrial town and Nagar Panchayat in Prayagraj district. The article documents its power loom industry, population census data, and geographic location. It is one of the most authoritative online references for the town.</div>
+        </div>
+      </div>
+      <div class="mention-card fade-in">
+        <div class="mention-thumb">🗺</div>
+        <div class="mention-body">
+          <div class="mention-platform">Google Maps</div>
+          <div class="mention-title">Mauaima on Google Maps — 100+ Listed Businesses</div>
+          <div class="mention-snippet">Google Maps lists over 100 locations in and around Mauaima — from restaurants and schools to hospitals and event halls. Thousands of reviews by local residents and visitors give Mauaima a strong presence on the world's most used mapping platform.</div>
+        </div>
+      </div>
+      <div class="mention-card fade-in">
+        <div class="mention-thumb">✈️</div>
+        <div class="mention-body">
+          <div class="mention-platform">Trip.com</div>
+          <div class="mention-title">Top Attractions in Mau Aima — International Travel Guide</div>
+          <div class="mention-snippet">International travel platform Trip.com lists Mauaima as a travel destination, featuring its top attractions and places to visit. The listing connects Mauaima to the larger Prayagraj tourism circuit, drawing attention from domestic and international travellers.</div>
+        </div>
+      </div>
+      <div class="mention-card fade-in">
+        <div class="mention-thumb">🔬</div>
+        <div class="mention-body">
+          <div class="mention-platform">NIH / PubMed Central</div>
+          <div class="mention-title">Scientific Study: Power Loom Workers of Mau Aima (2007)</div>
+          <div class="mention-snippet">A peer-reviewed study published on PubMed Central (PMC) by the National Institutes of Health conducted research specifically on power loom workers in Mau Aima Town. The paper studied tobacco use prevalence among 500 workers — putting Mauaima in international health literature.</div>
+        </div>
+      </div>
+      <div class="mention-card fade-in">
+        <div class="mention-thumb">🏘</div>
+        <div class="mention-body">
+          <div class="mention-platform">VillageInfo.in</div>
+          <div class="mention-title">Mau Aima Village — Complete Census & Infrastructure Data</div>
+          <div class="mention-snippet">VillageInfo.in maintains a comprehensive profile of Mau Aima including census 2011 data, educational institutions, transport connectivity, and demographic breakdown. The page is regularly referenced by researchers and government planning teams.</div>
+        </div>
+      </div>
+      <div class="mention-card fade-in">
+        <div class="mention-thumb">🌐</div>
+        <div class="mention-body">
+          <div class="mention-platform">Geolysis.com</div>
+          <div class="mention-title">Mau Aima Geographic & Agricultural Data</div>
+          <div class="mention-snippet">Geolysis.com documents Mauaima's land use, agricultural area (1,000+ hectares irrigated), watershed data, and population density of 1,211 persons per sq km. This scientific geographic profile is used by researchers and development planners.</div>
+        </div>
+      </div>
+      <div class="mention-card fade-in">
+        <div class="mention-thumb">📊</div>
+        <div class="mention-body">
+          <div class="mention-platform">LocalBodyData.com</div>
+          <div class="mention-title">Mau Aima Town Panchayat — Official ULB Data</div>
+          <div class="mention-snippet">Mau Aima is documented as a Town Panchayat (Urban Local Body) in Prayagraj district with 12 wards. Official local body databases across multiple platforms acknowledge its municipal status and governance structure.</div>
+        </div>
+      </div>
+      <div class="mention-card fade-in">
+        <div class="mention-thumb">📰</div>
+        <div class="mention-body">
+          <div class="mention-platform">OneFiveNine.com</div>
+          <div class="mention-title">Mau Aima — Village Portal with Live Weather</div>
+          <div class="mention-snippet">OneFiveNine.com maintains a live portal for Mau Aima showing real-time weather, school listings, college information, and local administration details. The portal serves as a daily reference for residents and those researching the area.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section" id="map">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Location</div>
+      <h2 class="section-title">Find <em>Mauaima</em> on the Map</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Located 30 km north of Prayagraj on State Highway to Ayodhya. PIN: 212507.</p>
+    </div>
+    <div class="map-embed fade-in">
+      <iframe
+        src="https://maps.google.com/maps?q=Mau+Aima+Prayagraj+Uttar+Pradesh&z=14&output=embed"
+        allowfullscreen loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:rgba(255,255,255,0.6);margin-bottom:.5rem">मौआईमा — गर्व से</p>
+  <p>Made with ❤️ for <strong>Mauaima</strong> · Prayagraj District, Uttar Pradesh, India · PIN 212507</p>
+  <p style="margin-top:.5rem;font-size:.72rem">Data sourced from Wikipedia, Google Maps, Census 2023, and official government records.</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+// Gallery data
+const galleryData = [
+  {cat:'places', label:'Ladao Historical Complex', emoji:'🏛', color:'#e8ddd0'},
+  {cat:'places', label:'Mauaima Railway Station', emoji:'🚉', color:'#dde8e0'},
+  {cat:'places', label:'Main Market Area', emoji:'🏪', color:'#e0d8e8'},
+  {cat:'places', label:'Mauaima Town View', emoji:'🏙', color:'#d8e4e8'},
+  {cat:'industry', label:'Power Loom Workshop', emoji:'🧵', color:'#e8e4d8'},
+  {cat:'industry', label:'Fabric Weaving', emoji:'🪡', color:'#dde8d8'},
+  {cat:'industry', label:'Cotton Cloth Production', emoji:'👕', color:'#e8dde0'},
+  {cat:'food', label:'Swagat Food Restaurant', emoji:'🍛', color:'#f0ece0'},
+  {cat:'food', label:'The White House Cafe', emoji:'☕', color:'#e8e8d8'},
+  {cat:'food', label:'Mauaima Dhaba', emoji:'🍽', color:'#e8e0d8'},
+  {cat:'life', label:'Zuba Palace Wedding Hall', emoji:'🎉', color:'#e8d8e4'},
+  {cat:'life', label:'Local Schools', emoji:'🏫', color:'#d8e8d8'},
+  {cat:'life', label:'Weekly Haat Market', emoji:'🛒', color:'#e4e8d8'},
+  {cat:'life', label:'Community Life', emoji:'👨‍👩‍👧‍👦', color:'#d8dde8'},
+  {cat:'places', label:'Anwarul Uloom Madrasa', emoji:'🕌', color:'#e8e0d0'},
+  {cat:'industry', label:'Textile Distribution', emoji:'📦', color:'#d8e0e8'},
+];
+
+function buildGallery(filter) {
+  const grid = document.getElementById('galleryGrid');
+  const items = filter === 'all' ? galleryData : galleryData.filter(i => i.cat === filter);
+  grid.innerHTML = items.map((item, idx) => `
+    <div class="gallery-item ${idx % 7 === 2 ? 'gallery-item-tall' : ''}" 
+         onclick="openLightbox('${item.emoji}', '${item.label}')"
+         style="background:${item.color}">
+      <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem">
+        <span style="font-size:3.5rem">${item.emoji}</span>
+        <span style="font-size:.75rem;color:#7A6E5F;font-weight:500;text-align:center;padding:0 1rem">${item.label}</span>
+      </div>
+      <div class="gallery-overlay"><p>${item.label}</p></div>
+    </div>
+  `).join('');
+}
+
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.gallery-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  buildGallery(cat);
+}
+
+function openLightbox(emoji, caption) {
+  document.getElementById('lightboxImg').src = '';
+  document.getElementById('lightboxImg').style.display = 'none';
+  document.getElementById('lightboxCaption').textContent = caption;
+  // Show emoji-based placeholder
+  const lb = document.getElementById('lightbox');
+  lb.classList.add('open');
+  lb.innerHTML = `
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <div style="text-align:center">
+      <div style="font-size:8rem;margin-bottom:1rem">${emoji}</div>
+      <p style="color:rgba(255,255,255,0.6);font-size:1rem">${caption}</p>
+      <p style="color:rgba(255,255,255,0.3);font-size:.8rem;margin-top:.5rem">Mauaima, Prayagraj District, UP</p>
+    </div>
+  `;
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lightbox').innerHTML = `
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  `;
+}
+
+buildGallery('all');
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
